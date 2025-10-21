@@ -1,0 +1,21 @@
+{
+  "name": "pio",
+  "type": "module",
+  "bin": {
+    "pio": "./src/cli/cli.ts"
+  },
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "dotenv": "^17.2.3",
+    "pg": "^8.16.3",
+    "sequelize": "^6.37.7"
+  },
+  "peerDependencies": {
+   },
+  "devDependencies": {
+    "@types/pg": "^8.15.5",
+    "tsx": "^4.20.6"
+  }
+}

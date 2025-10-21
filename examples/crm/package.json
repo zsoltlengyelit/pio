@@ -1,0 +1,16 @@
+{
+  "name": "crm",
+  "type": "module",
+  "scripts": {
+    "dev": "pio dev",
+    "dbup": "docker run --rm --name crm-postgres -p \"5432:5432\" -e POSTGRES_PASSWORD=secret postgres -c log_statement=all",
+    "dbdown": "docker rm -f crm-postgres"
+  },
+  "dependencies": {
+    "pio": "workspace:*",
+    "drizzle-orm": "^0.44.6"
+  },
+  "devDependencies": {
+    "typescript": "^5"
+  }
+}
