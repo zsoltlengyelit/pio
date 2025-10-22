@@ -8,12 +8,17 @@
     ".": "./src/index.ts"
   },
   "dependencies": {
+    "@pnpm/types": "^1000.9.0",
     "dotenv": "^17.2.3",
+    "execa": "^9.6.0",
+    "globby": "^15.0.0",
+    "mem-fs": "^4.1.2",
+    "mem-fs-editor": "^11.1.4",
     "pg": "^8.16.3",
-    "sequelize": "^6.37.7"
+    "pnpm": "^10.19.0",
+    "sequelize": "^6.37.7",
+    "vite": "^7.1.11"
   },
-  "peerDependencies": {
-   },
   "devDependencies": {
     "@types/pg": "^8.15.5",
     "tsx": "^4.20.6"

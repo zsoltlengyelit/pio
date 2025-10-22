@@ -5,7 +5,10 @@ import type {
     DatabaseBuilder,
     DatabaseDescriptor,
     DatabaseFactory,
-    PromiseLike
+    Plugin,
+    PluginRegistry,
+    PromiseLike,
+    RegisteredPlugin
 } from "../common/types.ts";
 
 export * from "sequelize"
@@ -28,14 +31,28 @@ export const createApp = async (init: (ctx: CreateAppContext) => PromiseLike<voi
             defineTable
         } as DatabaseBuilder
     }
+
+    const plugins: PluginRegistry = (() => {
+        const registeredPlugins: Plugin[] = []
+        return {
+            add(plugin: Plugin) {
+                registeredPlugins.push(plugin)
+                return {} as RegisteredPlugin
+            },
+            registeredPlugins
+        }
+    })()
+
     const ctx: CreateAppContext = {
-        database: databaseFactory
+        database: databaseFactory,
+        plugins
     }
 
     await init(ctx)
 
     const app = {
-        databases
+        databases,
+        plugins
     } satisfies AppDescriptor;
 
     return app;

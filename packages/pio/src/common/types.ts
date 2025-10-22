@@ -7,7 +7,8 @@ export type DatabaseDescriptor = {
 }
 
 export type AppDescriptor = {
-    databases?: DatabaseDescriptor[]
+    databases?: DatabaseDescriptor[];
+    plugins?: PluginRegistry;
 }
 
 export type DatabaseBuilder = {
@@ -15,6 +16,22 @@ export type DatabaseBuilder = {
 }
 export type DatabaseFactory = (dbUrl: string) => DatabaseBuilder;
 
+export type Plugin = {
+    name: string;
+    web: {
+        dependencies?: Record<string, string>,
+        files?: Record<string, { exports: string; path: string }>,
+    }
+}
+
+export type RegisteredPlugin = {}
+
+export type PluginRegistry = {
+    add(plugin: Plugin): RegisteredPlugin;
+    registeredPlugins: Plugin[]
+}
+
 export type CreateAppContext = {
     database: DatabaseFactory
+    plugins: PluginRegistry
 }

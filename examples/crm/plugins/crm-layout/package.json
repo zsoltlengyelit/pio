@@ -1,0 +1,11 @@
+{
+  "name": "pio-plugin-crm-layout",
+  "dependencies": {
+    "react": "^19.2.0",
+    "@chakra-ui/react": "^3.28.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.2",
+    "pio": "workspace:*"
+  }
+}

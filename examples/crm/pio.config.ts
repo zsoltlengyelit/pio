@@ -1,8 +1,8 @@
 import {createApp, DataTypes} from 'pio'
-
+import crmLayoutPlugin from "./plugins/crm-layout/crm-layout-plugin.ts";
 const app = createApp(async (p) => {
 
-    const postgres= p.database('postgresql://postgres:secret@localhost:5432/postgres')
+    const postgres = p.database('postgresql://postgres:secret@localhost:5432/postgres')
     const UserModel = postgres.defineTable('user', {
         id: {
             type: DataTypes.UUID,
@@ -23,9 +23,11 @@ const app = createApp(async (p) => {
     //     }
     // })
 
-    // pages([
-    //     index(Home)
-    // ])
+    const layoutPlugin = p.plugins.add(crmLayoutPlugin())
+
+    p.pages(({index, route}) => [
+        index(layoutPlugin.web.Layout)
+    ])
 
 
 })
